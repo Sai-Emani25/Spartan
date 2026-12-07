@@ -1,0 +1,6 @@
+{
+  "name": "Spartan",
+  "description": "A static, gamified daily habit tracker that challenges you to forge one new habit every day, earn XP and ranks, and back up progress via JSON import and export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
