@@ -61,28 +61,21 @@ import { ProfileView } from './components/ProfileView';
 import { OlympusReminderBanner } from './components/OlympusReminderBanner';
 import { ToastContainer, type ToastItem } from './components/ToastContainer';
 
-function loadInitialState(todayStr: string): SpartanState {
-  if (typeof window === 'undefined') {
-    return createEmptyState();
-  }
-  try {
-    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      return createEmptyState();
+function loadInitialState(): SpartanState {
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors in restricted private modes
     }
-    const parsed = parseAndValidateSpartanImport(raw);
-    const decayed = evaluateSpiritualDecay(parsed, todayStr);
-    const chainsDaily = evaluateChainsDailyPenalties(decayed, todayStr).state;
-    return checkChainsOfHadesClimbFailure(chainsDaily, Date.now()).state;
-  } catch {
-    return createEmptyState();
   }
+  return createEmptyState();
 }
 
 export default function App() {
   const [todayStr] = useState<string>(() => formatLocalDate());
-  const [state, setState] = useState<SpartanState>(() => loadInitialState(todayStr));
+  const [state, setState] = useState<SpartanState>(() => loadInitialState());
   const [activeTab, setActiveTab] = useState<SpartanTab>('today');
   const [selectedDate, setSelectedDate] = useState<string>(todayStr);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
@@ -108,14 +101,6 @@ export default function App() {
   const dismissToast = (id: number) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // Ignore storage quota errors in restricted private modes
-    }
-  }, [state]);
 
   // Monitor 4:00 PM - 8:00 PM Forge Window & Chains of Hades Olympus Deadlines
   useEffect(() => {
