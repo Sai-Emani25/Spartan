@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Award, Shield, Volume2, VolumeX } from 'lucide-react';
+import crestImage from '../assets/images/spartan_crest_emblem_1796622612808.jpg';
 import type { SpartanBadge, SpartanRank } from '../types/spartan';
 import { formatXpNumber } from '../utils/spartanLogic';
 
@@ -14,8 +15,6 @@ interface RankCrestCardProps {
   soundEnabled: boolean;
   onToggleSound: () => void;
 }
-
-const CREST_IMAGE_PATH = '/src/assets/images/spartan_crest_emblem_1796622612808.jpg';
 
 export const RankCrestCard: React.FC<RankCrestCardProps> = ({
   rank,
@@ -40,7 +39,7 @@ export const RankCrestCard: React.FC<RankCrestCardProps> = ({
         <div className="relative h-18 w-18 shrink-0 overflow-hidden rounded-xl border border-[#3B3630] bg-[#24211D]">
           {!imgFailed ? (
             <img
-              src={CREST_IMAGE_PATH}
+              src={crestImage}
               alt="Spartan bronze and crimson shield crest"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
